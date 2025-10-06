@@ -1995,5 +1995,5 @@ cffi = ["cffi (>=1.17,<2.0) ; platform_python_implementation != \"PyPy\" and pyt
 
 [metadata]
 lock-version = "2.1"
-python-versions = ">=3.12,<4.0"
-content-hash = "71ac7aa3ea8d5d4b0333939db4ded0fe79b7a8406ef86dc6d3928717348bfb6e"
+python-versions = ">=3.12,<3.14"
+content-hash = "a6658c6b625233b924b123d0281f539d396b2ebfdc1a5d2e5eac7cd34028e0f7"
