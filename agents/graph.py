@@ -1,9 +1,12 @@
 from typing import TypedDict
 import litellm
-import asyncio
+import logging
 from langgraph.graph import StateGraph, START, END
 from constants.prompts import CLASSIFIER_PROMPT
 from core.config import settings
+
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger(__name__)
 
 class State(TypedDict):
     query: str
@@ -22,6 +25,7 @@ async def initial_node(state: State) -> State:
     
     intent = response.choices[0].message.content.strip().lower()
     if intent not in ["contact", "pageinfo"]:
+        logging.warning(f"Unexpected intent '{intent}', defaulting to 'pageinfo'")
         intent = "pageinfo"
     
     state["intent"] = intent
