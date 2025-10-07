@@ -8,6 +8,7 @@ class Settings(BaseSettings):
     google_api_key: str = Field(..., env="GOOGLE_API_KEY")
     qdrant_host: str = Field("localhost", env="QDRANT_HOST")
     qdrant_api_key: str = Field(..., env="QDRANT_API_KEY")
+    gemini_model: str = Field(..., env="GEMINI_MODEL")
 
     class Config:
         env_file = ".env"
