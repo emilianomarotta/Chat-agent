@@ -53,7 +53,7 @@ async def assistant(state: MessagesState) -> MessagesState:
     if not messages or messages[0].get("role") != "system":
         messages = [system_prompt] + messages
     response = await litellm.acompletion(
-        model="gemini/gemini-flash-lite-latest",
+        model=settings.gemini_model,
         messages=messages,
         api_key=settings.google_api_key,
         tools=get_tools_metadata(),
@@ -103,7 +103,7 @@ async def tools_node(state: MessagesState) -> MessagesState:
     state["tool_result"] = tool_result
 
     response = await litellm.acompletion(
-        model="gemini/gemini-flash-lite-latest",
+        model=settings.gemini_model,
         messages=messages,
         api_key=settings.google_api_key,
         tools=get_tools_metadata(),

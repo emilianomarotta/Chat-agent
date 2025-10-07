@@ -6,6 +6,7 @@ class Settings(BaseSettings):
     """Application settings using Pydantic Settings"""
 
     google_api_key: str = Field(..., env="GOOGLE_API_KEY")
+    gemini_model: str = Field(..., env="GEMINI_MODEL")
 
     class Config:
         env_file = ".env"
