@@ -29,8 +29,8 @@ vectors = [
     for i, txt in enumerate(texts)
 ]
 
-#manager.insert_embeddings(vectors)
-#print(f"Inserted {len(vectors)} vectors using QdrantManager.")
+manager.insert_embeddings(vectors)
+print(f"Inserted {len(vectors)} vectors using QdrantManager.")
 
 top_k = 3
 
