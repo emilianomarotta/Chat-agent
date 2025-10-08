@@ -8,6 +8,7 @@ from constants.prompts import ASSISTANT_PROMPT
 import json
 from agents.tools import get_contact_info, rag_page_info
 
+
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
@@ -120,16 +121,15 @@ def tools_condition(state: MessagesState):
     return "tools" if state.get("tool_calls") else END
 
 def build_graph():
-    builder = StateGraph(MessagesState)
-    builder.add_node("assistant", assistant)
-    builder.add_node("tools", tools_node)
-    builder.add_edge(START, "assistant")
-    builder.add_conditional_edges("assistant", tools_condition)
-    builder.add_edge("tools", "assistant")
-    compiled_graph = builder.compile()
-   
-    return compiled_graph
+    pass
+builder = StateGraph(MessagesState)
+builder.add_node("assistant", assistant)
+builder.add_node("tools", tools_node)
+builder.add_edge(START, "assistant")
+builder.add_conditional_edges("assistant", tools_condition)
+builder.add_edge("tools", "assistant")
 
-app = build_graph()
+graph = builder.compile()
+   
 
 

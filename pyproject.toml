@@ -25,5 +25,11 @@ qdrant-client = ">=1.15.1,<2.0.0"
 streamlit = "^1.50.0"
 
 [tool.poetry.group.agents.dependencies]
-langgraph = "^0.2.0"
+langgraph = "^0.6.8"
 litellm = "^1.50.0"
+
+trafilatura = "^1.6.0"
+
+[tool.poetry.group.dev.dependencies]
+langgraph-cli = {extras = ["inmem"], version = "^0.4.2"}
+
