@@ -26,7 +26,6 @@ def assistant(state: MessagesState):
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
-
 builder = StateGraph(MessagesState)
 
 builder.add_node("assistant", assistant)
@@ -39,7 +38,4 @@ builder.add_conditional_edges(
 )
 builder.add_edge("tools", "assistant")
 graph = builder.compile()
-
-graph
-
 
