@@ -6,6 +6,8 @@ class Settings(BaseSettings):
     """Application settings using Pydantic Settings"""
 
     google_api_key: str = Field(..., env="GOOGLE_API_KEY")
+    qdrant_host: str = Field("localhost", env="QDRANT_HOST")
+    qdrant_api_key: str = Field(..., env="QDRANT_API_KEY")
 
     class Config:
         env_file = ".env"
