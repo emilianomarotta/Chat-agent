@@ -7,7 +7,7 @@ def get_contact_info() -> str:
     return "The contact information is: Phone: 123-456-7890, Email: info@example.com, Address: 123 AI Blvd, Tech City."
 
 @tool
-def rag_page_info(**kwargs) -> str:
+def rag_page_info() -> str:
     """Extract information from a specific webpage using trafilatura and return it as a string."""
     url = "https://sagitta.ai/"
     downloaded = trafilatura.fetch_url(url)
