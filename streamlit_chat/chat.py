@@ -38,12 +38,11 @@ def main():
                 try:
                     response = requests.post(API_URL, json={"messages": payload_messages})
                     response.raise_for_status() 
-                    
-                    llm_response = response.json().get("content", "[Error en la respuesta de la API]")
+
+                    llm_response = response.json().get("content", "[Error in API response]")
                     
                 except requests.exceptions.RequestException as e:
-                    # ... Manejo de errores ...
-                    llm_response = f"Error al conectar con la API: {e}."
+                    llm_response = f"Error connecting to API: {e}."
                     st.error(llm_response)
 
             st.write_stream(stream_response(llm_response))
