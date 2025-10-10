@@ -10,6 +10,7 @@ class Settings(BaseSettings):
     qdrant_api_key: str = Field(..., env="QDRANT_API_KEY")
     gemini_model: str = Field(..., env="GEMINI_MODEL")
     langsmith_api_key: str = Field(..., env="LANGSMITH_API_KEY")
+    api_url: str = Field(..., env="API_URL")
 
     class Config:
         env_file = ".env"
