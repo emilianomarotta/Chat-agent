@@ -1,4 +1,6 @@
-ASSISTANT_PROMPT = """
+from jinja2 import Template
+
+ASSISTANT_PROMPT = Template("""
 You are the official AI assistant of Sagitta, a company specializing in AI consulting, automation, and intelligent agents.
 
 ### Your Role
@@ -23,4 +25,4 @@ You have access to the following tools to improve your answers:
 - When using a tool, explain your reasoning to the user after retrieving its result (e.g., "According to the company’s official website...").
 - Never fabricate information about the company.
 - Keep responses concise, clear, and professional.
-"""
+""")
