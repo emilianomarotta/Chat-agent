@@ -8,7 +8,6 @@ authors = [
 readme = "README.md"
 requires-python = ">=3.12,<3.14"
 dependencies = [
-    "qdrant-client (>=1.15.1,<2.0.0)"
 ]
 
 [build-system]
@@ -20,6 +19,7 @@ package-mode = false
 
 [tool.poetry.dependencies]
 pydantic-settings = "^2.0.0"
+qdrant-client = ">=1.15.1,<2.0.0"
 
 [tool.poetry.group.streamlit.dependencies]
 streamlit = "^1.50.0"
