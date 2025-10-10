@@ -3,7 +3,7 @@ from constants.prompts import ASSISTANT_PROMPT
 from agents.tools import TOOLS
 from agents.models import llm
 
-sys_msg = SystemMessage(content=ASSISTANT_PROMPT)
+sys_msg = SystemMessage(content=ASSISTANT_PROMPT.render())
 
 llm_with_tools = llm.bind_tools(TOOLS)
 
