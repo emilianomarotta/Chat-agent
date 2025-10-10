@@ -1,0 +1,15 @@
+from pydantic import Field
+from pydantic_settings import BaseSettings
+
+
+class Settings(BaseSettings):
+    """Application settings using Pydantic Settings"""
+
+    google_api_key: str = Field(..., env="GOOGLE_API_KEY")
+
+    class Config:
+        env_file = ".env"
+        env_file_encoding = "utf-8"
+
+
+settings = Settings()
