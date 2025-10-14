@@ -2,8 +2,8 @@ from langchain_core.messages import SystemMessage, HumanMessage, AIMessage
 from constants.prompts import ASSISTANT_PROMPT
 from agents.tools import TOOLS
 from agents.models import llm
-from guardrails_graph.input_guardrail import input_guard
-from guardrails_graph.output_guardrail import output_guard
+from agents.guardrails_utils.input_guardrail import input_guard
+from agents.guardrails_utils.output_guardrail import output_guard
 import logging
 
 logger = logging.getLogger(__name__)
@@ -25,6 +25,7 @@ def input_guard_node(state):
     if not messages:
         return {"messages": messages}
     
+    input_guard_fixed = False
     try:
         original_content = messages[-1].content
         result = input_guard.validate(original_content)
@@ -37,10 +38,11 @@ def input_guard_node(state):
                 messages[-1] = HumanMessage(content=validated_output)
             else:
                 messages[-1] = type(last_message)(content=validated_output)
+            input_guard_fixed = True
     except AttributeError as e:
         logger.error(f"Error accessing message content in input guard: {e}")
     
-    return {"messages": messages}
+    return {"messages": messages, "input_guard_fixed": input_guard_fixed}
 
 
 def output_guard_node(state):
@@ -64,3 +66,8 @@ def output_guard_node(state):
         logger.error(f"Error accessing message content in output guard: {e}")
     
     return {"messages": messages}
+
+
+def input_guard_condition(state):
+    """Decide whether to go to output_guard or assistant after input_guard."""
+    return "output_guard" if state.get("input_guard_fixed") else "assistant"
