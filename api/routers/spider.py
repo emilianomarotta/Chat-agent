@@ -14,7 +14,7 @@ async def scrape(request: ScrapeRequest):
 
     try:
         spider_service = SpiderService()
-        result = spider_service.scrape_and_load(request.url)
+        result = spider_service.scrape_and_load(request.url, request.commpany_name)
         if not result["success"]:
             raise HTTPException(status_code=400, detail=result["message"])
         return result
