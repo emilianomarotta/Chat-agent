@@ -3,17 +3,12 @@ from services.embeddings import EmbeddingService
 from core.connectors.qdrant import QdrantManager
 from core.config import settings
 from models.qdrant import QdrantVector
+from langchain_text_splitters import RecursiveCharacterTextSplitter
 import trafilatura
 import logging
-import re
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
-
-NEWLINE_REGEX = re.compile(r'\\n+')
-WHITESPACE_REGEX = re.compile(r'\s+')
-BACKSLASH_REGEX = re.compile(r'\\+')
-PARAGRAPH_REGEX = re.compile(r'\"')
 
 class SpiderService:
     """Service that orchestrates web scraping and loading into Qdrant."""
@@ -24,6 +19,11 @@ class SpiderService:
             api_key=settings.qdrant_api_key,
         )
         self.embedding_service = EmbeddingService()
+        self.text_splitter = RecursiveCharacterTextSplitter(
+            chunk_size=1000,
+            chunk_overlap=200,
+            separators=["\n\n", "\n", " ", ""]
+        )
     
     def scrape_and_load(self, url: str,  company_name: str) -> dict:
         """Scrape website and load content into Qdrant."""
@@ -37,38 +37,33 @@ class SpiderService:
 
         raw_page_content = trafilatura.extract(downloaded, include_comments=False, include_tables=False, output_format="json")
 
-        scraped_page_content = NEWLINE_REGEX.sub(' ', raw_page_content)
-        scraped_page_content = WHITESPACE_REGEX.sub(' ', scraped_page_content)
-        scraped_page_content = BACKSLASH_REGEX.sub('', scraped_page_content)
-        scraped_page_content = PARAGRAPH_REGEX.sub('', scraped_page_content).strip()
-
-        if not scraped_page_content:
+        if not raw_page_content:
             logger.error("Failed to extract content from the webpage")
             return {"success": False, "message": "Failed to extract content", "pages": 0}
 
+        chunks = self.text_splitter.split_text(raw_page_content)
+        logger.info(f"Split content into {len(chunks)} chunks")
 
-        logger.info(f"Scraped {len(scraped_page_content)} pages")
-
-        embeddings = self.embedding_service.generate_embedding(scraped_page_content);
-
-        vector_uuid = uuid4()
-
-        vector = [
-          QdrantVector(
-            id=str(vector_uuid),
-            vector=embeddings,
-            metadata={
-                "url": url,
-                "commpany_name": company_name,
+        vectors = []
+        for i, chunk in enumerate(chunks):
+            embedding = self.embedding_service.generate_embedding(chunk)
+            metadata = {
+                "source": url,
+                "company_name": company_name,
+                "chunk_index": i,
             }
-        )]
+            vector = QdrantVector(
+                id=str(uuid4()),
+                vector=embedding,
+                metadata=metadata
+            )
+            vectors.append(vector)
 
-        self.qdrant_manager.insert_embeddings(vector)
+        self.qdrant_manager.insert_embeddings(vectors)
 
         
         return {
             "success": True,
-            "message": f"Successfully scraped and loaded {len(scraped_page_content)} pages",
-            "vector_uuid" : str(vector_uuid),
-            "text": scraped_page_content
+            "message": f"Successfully scraped and loaded {len(chunks)} chunks",
+            "vector_ids": [vec.id for vec in vectors],
         }
