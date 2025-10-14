@@ -51,6 +51,7 @@ class SpiderService:
                 "source": url,
                 "company_name": company_name,
                 "chunk_index": i,
+                "text": chunk
             }
             vector = QdrantVector(
                 id=str(uuid4()),
