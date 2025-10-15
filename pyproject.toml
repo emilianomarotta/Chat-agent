@@ -38,6 +38,10 @@ langchain-core = "^0.3.0"
 langchain-google-genai = "^2.0.0"
 trafilatura = "^1.6.0"
 jinja2 = "^3.1.6"
+lxml = "^6.0.2"
+guardrails-ai = "^0.6.7"
+pyyaml = "^6.0.0"
+rapidfuzz = "^3.14.1"
 
 [tool.poetry.group.api.dependencies]
 fastapi = "^0.118.3"
