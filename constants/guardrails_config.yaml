@@ -17,7 +17,7 @@ input_guardrail:
   
   template_variables:
     topic: "the competition"
-    company_name: "Google"
+    company_name: "Sagitta"
 
 output_guardrail:
   name: "detect_prohibited_output"
