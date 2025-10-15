@@ -58,6 +58,7 @@ class QdrantManager:
                 id=point.id,
                 score=point.score,
                 vector=point.vector,
+                metadata=point.payload,
             )
             for point in result
         ]
