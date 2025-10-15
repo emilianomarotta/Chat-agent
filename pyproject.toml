@@ -45,4 +45,7 @@ rapidfuzz = "^3.14.1"
 
 [tool.poetry.group.api.dependencies]
 fastapi = "^0.118.3"
+uvicorn = "^0.37.0"
+langchain-ollama = "^0.3.10"
+langchain-text-splitters = "^0.3.11"
 

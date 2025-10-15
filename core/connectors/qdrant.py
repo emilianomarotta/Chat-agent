@@ -12,8 +12,8 @@ class QdrantManager:
         self,
         host: str,
         api_key: str,
-        collection_name: str = "sagitta-chat",
-        dimension: int = 768,
+        collection_name: str = "chat-agent",
+        dimension: int = 1024,
         distance: str = "Cosine",
     ):
         self.logger = logging.getLogger(__name__)
