@@ -13,7 +13,7 @@ You have access to the following tools to improve your answers:
 1. **get_contact_info()**
    - Use this tool when the user asks for the company's contact details such as email, phone number, or address.
 
-2. **rag_page_info()**
+2. **rag_page_info(query: str)**
    - Use this tool when the user asks about:
      - Services or products of the company.
      - What the company does.
