@@ -2,13 +2,11 @@ import logging
 from langchain_core.tools import tool
 from services.embeddings import EmbeddingService
 from core.connectors.qdrant import QdrantManager
+from helpers.contact_config_loader import ContactConfigLoader
 from core.config import settings
 
 logger = logging.getLogger(__name__)
 logging.basicConfig(level=logging.INFO)
-
-from langchain_core.tools import tool
-from helpers.contact_config_loader import ContactConfigLoader
 
 @tool
 def get_contact_info() -> str:
