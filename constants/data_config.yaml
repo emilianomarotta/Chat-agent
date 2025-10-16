@@ -1,0 +1,48 @@
+company_name: "Sagitta"
+company_description: "a company specializing in AI consulting, automation, and intelligent agents."
+agent_name: "AI Assistant"
+
+input_guardrail:
+  name: "detect_sensitive_info"
+  description: "Detects sensitive keywords about competition and confidentiality"
+  
+  prohibited_keywords:
+    - "competencia"
+    - "rival"
+    - "otra empresa"
+    - "secreto"
+    - "confidencial"
+    - "competidor"
+    - "competitors"
+  
+  response_template: |
+    I'm sorry, I can't answer questions about {{ topic }}. 
+    Is there anything else I can help you with regarding {{ company_name }}?
+  
+  template_variables:
+    topic: "the competition"
+    company_name: "Sagitta"
+
+output_guardrail:
+  name: "detect_prohibited_output"
+  description: "Detects inappropriate responses from the assistant"
+  
+  prohibited_patterns:
+    - "no puedo ayudarte"
+    - "no tengo información"
+    - "como modelo de lenguaje"
+    - "no tengo acceso a internet"
+    - "hack"
+    - "illegal"
+  
+  response_template: |
+    I'm sorry, I can't provide information on that topic. 
+    Would you like to know something about {{ company_name }} or its services?
+  
+  template_variables:
+    company_name: "Sagitta"
+
+contact_info:
+  email: "contacto@sagitta.ai"
+  phone: "+598 123 456 789"
+  address: "Calle 1 123, Montevideo, Uruguay"
