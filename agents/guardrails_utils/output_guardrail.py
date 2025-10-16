@@ -7,7 +7,7 @@ from guardrails.validator_base import (
     Validator,
     register_validator,
 )
-from api.helpers.guardrail_config_loader import guardrail_config
+from helpers.guardrail_config_loader import guardrail_config
 
 
 @register_validator(name="detect_prohibited_output", data_type="string")

@@ -1,14 +1,14 @@
 from langchain_core.messages import SystemMessage, HumanMessage, AIMessage
-from constants.prompts import ASSISTANT_PROMPT
 from agents.tools import TOOLS
 from agents.models import llm
 from agents.guardrails_utils.input_guardrail import input_guard
 from agents.guardrails_utils.output_guardrail import output_guard
+from helpers.prompt_loader import PromptLoader
 import logging
 
 logger = logging.getLogger(__name__)
 
-sys_msg = SystemMessage(content=ASSISTANT_PROMPT.render())
+sys_msg = SystemMessage(content=PromptLoader.load_prompt())
 
 llm_with_tools = llm.bind_tools(TOOLS)
 
