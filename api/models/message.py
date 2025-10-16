@@ -6,4 +6,5 @@ class MessageIn(BaseModel):
     content: str
 
 class ChatPayload(BaseModel):
+    session_id: str
     messages: List[MessageIn]

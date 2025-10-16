@@ -2,6 +2,10 @@ import streamlit as st
 import requests
 from core.config import settings
 import time
+import uuid
+from helpers.guardrail_config_loader import guardrail_config
+
+company_name = guardrail_config.get_company_name()
 
 API_URL = settings.api_url + "/chat/"
 
@@ -12,11 +16,13 @@ def stream_response(response):
         time.sleep(0.005) 
 
 def main():
-    st.set_page_config(page_title="Chat with Sagitta", layout="wide")
-    st.header("Chat with Sagitta")
+    st.set_page_config(page_title=f"Chat with {company_name}", layout="wide")
+    st.header(f"Chat with {company_name}")
 
     if "messages" not in st.session_state.keys():
-        st.session_state.messages = [{"role": "assistant", "content": "Welcome to Sagitta! How can I assist you today?"}]
+        st.session_state.messages = [{"role": "assistant", "content": f"Welcome to {company_name}! How can I assist you today?"}]
+    if "session_id" not in st.session_state:
+        st.session_state.session_id = str(uuid.uuid4())
 
     for message in st.session_state.messages:
         with st.chat_message(message["role"]):
@@ -36,7 +42,11 @@ def main():
                 ]
                 
                 try:
-                    response = requests.post(API_URL, json={"messages": payload_messages})
+                    payload = {
+                        "session_id": st.session_state.session_id,
+                        "messages": payload_messages
+                    }
+                    response = requests.post(API_URL, json=payload)
                     response.raise_for_status() 
 
                     llm_response = response.json().get("content", "[Error in API response]")
