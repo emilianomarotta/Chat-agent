@@ -1,4 +1,3 @@
-import trafilatura
 import logging
 from langchain_core.tools import tool
 from services.embeddings import EmbeddingService
@@ -8,10 +7,23 @@ from core.config import settings
 logger = logging.getLogger(__name__)
 logging.basicConfig(level=logging.INFO)
 
+from langchain_core.tools import tool
+from helpers.contact_config_loader import ContactConfigLoader
+
 @tool
 def get_contact_info() -> str:
-    """Bring the contact information of the company (phone, email, address)."""
-    return "The contact information is: Phone: 123-456-7890, Email: info@example.com, Address: 123 AI Blvd, Tech City."
+    """Bring the contact information of the company (phone, email, address) from data_config.yaml."""
+    contact = ContactConfigLoader.get_contact_info()
+    if not contact:
+        return "Contact information is not available."
+    parts = []
+    if 'phone' in contact:
+        parts.append(f"Phone: {contact['phone']}")
+    if 'email' in contact:
+        parts.append(f"Email: {contact['email']}")
+    if 'address' in contact:
+        parts.append(f"Address: {contact['address']}")
+    return "The contact information is: " + ", ".join(parts)
 
 @tool
 def rag_page_info(query: str) -> str:

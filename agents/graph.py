@@ -2,7 +2,7 @@ from langgraph.graph import StateGraph, START, END, MessagesState
 from langgraph.prebuilt import tools_condition, ToolNode
 from agents.tools import TOOLS
 from agents.nodes import assistant, input_guard_node, output_guard_node, input_guard_condition
-from api.helpers.langfuse_handler import langfuse_handler
+from helpers.langfuse_handler import langfuse_handler
 
 builder = StateGraph(MessagesState)
 
