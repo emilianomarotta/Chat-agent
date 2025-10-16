@@ -12,6 +12,9 @@ logger = logging.getLogger(__name__)
 
 
 class GuardrailConfig:
+    def get_company_name(self) -> str:
+        """Get the company name from the config file."""
+        return self._config.get("company_name")
     """Class to load and manage guardrails configurations from YAML."""
     
     def __init__(self, config_path: str = None):
@@ -74,6 +77,8 @@ class GuardrailConfig:
         
         template = Template(template_str)
         return template.render(**all_vars)
+    
+
 
 
 guardrail_config = GuardrailConfig()
