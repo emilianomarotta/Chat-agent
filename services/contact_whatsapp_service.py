@@ -28,7 +28,6 @@ def send_whatsapp_message(user_data: Dict[str, Any]) -> dict:
         "text": {"body": message_body}
     }
     response = requests.post(WHATSAPP_API_URL, headers=headers, json=payload)
-    # Log detallado para depuración
     logger.info("WhatsApp API status: %s", response.status_code)
     logger.info("WhatsApp API response: %s", response.text)
     try:
