@@ -21,7 +21,11 @@ class Settings(BaseSettings):
     mail_app_password: str = Field(..., env="MAIL_APP_PASSWORD")
     mail_receiver: str = Field(..., env="MAIL_RECEIVER")
     mail_server: str = Field("smtp.gmail.com", env="MAIL_SERVER")
-    mail_port: int = Field(587, env="MAIL_PORT")
+    mail_port: int = Field(..., env="MAIL_PORT")
+
+    whatsapp_api_url: str = Field(..., env="WHATSAPP_API_URL")
+    whatsapp_token: str = Field(..., env="WHATSAPP_TOKEN")
+    whatsapp_to: str = Field(..., env="WHATSAPP_TO")
 
     class Config:
         env_file = ".env"
