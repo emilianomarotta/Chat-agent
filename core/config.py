@@ -17,6 +17,12 @@ class Settings(BaseSettings):
     langfuse_secret_key: str = Field(..., env="LANGFUSE_SECRET_KEY")
     langfuse_host: str = Field("https://cloud.langfuse.com", env="LANGFUSE_HOST")
 
+    mail_sender: str = Field(..., env="MAIL_SENDER")
+    mail_app_password: str = Field(..., env="MAIL_APP_PASSWORD")
+    mail_receiver: str = Field(..., env="MAIL_RECEIVER")
+    mail_server: str = Field("smtp.gmail.com", env="MAIL_SERVER")
+    mail_port: int = Field(587, env="MAIL_PORT")
+
     class Config:
         env_file = ".env"
         env_file_encoding = "utf-8"
