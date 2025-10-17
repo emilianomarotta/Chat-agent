@@ -26,6 +26,7 @@ def get_contact_info() -> str:
         parts.append(f"Address: {contact['address']}")
     return "The contact information is: " + ", ".join(parts)
 
+@tool
 def rag_page_info(query: str) -> str:
     """Search and return relevant information from qdrant"""
     qdrant_manager = QdrantManager(
