@@ -6,6 +6,7 @@ from helpers.contact_config_loader import ContactConfigLoader
 from core.config import settings
 
 from services.contact_email_service import get_gmail_config, build_contact_email, send_email
+from services.contact_whatsapp_service import send_whatsapp_message
 from helpers.contact_mode_loader import load_send_user_contact_mode
 
 logger = logging.getLogger(__name__)
@@ -70,7 +71,18 @@ def send_contact_request(user_name: str, user_email: str = None, user_phone: str
         else:
             return f"Failed to send contact request: {error}"
     elif mode == "whatsapp":
-        return "WhatsApp contact request is not yet implemented. Please use email for now."
+        user_data = {"name": user_name}
+        if user_email:
+            user_data["email"] = user_email
+        if user_phone:
+            user_data["phone"] = user_phone
+        if reason:
+            user_data["reason"] = reason
+        response = send_whatsapp_message(user_data)
+        if response.get("messages"):
+            return "Your contact request has been sent successfully via WhatsApp. The company will reach out to you soon."
+        else:
+            return f"Failed to send WhatsApp contact request: {response}"
     else:
         return f"Contact method '{mode}' is not supported."
 
