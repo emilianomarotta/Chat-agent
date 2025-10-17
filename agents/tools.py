@@ -6,6 +6,7 @@ from helpers.contact_config_loader import ContactConfigLoader
 from core.config import settings
 
 from services.contact_email_service import get_gmail_config, build_contact_email, send_email
+from helpers.contact_mode_loader import load_send_user_contact_mode
 
 logger = logging.getLogger(__name__)
 logging.basicConfig(level=logging.INFO)
@@ -55,15 +56,21 @@ def rag_page_info(query: str) -> str:
 
 @tool
 def send_contact_request(user_name: str, user_email: str = None, user_phone: str = None, reason: str = None) -> str:
-    """Send an email to the company with the user's contact info and reason for requesting contact. Uses Gmail SMTP."""
-    config = get_gmail_config()
-    if not config:
-        return "Email configuration is missing. Please check environment variables."
-    msg = build_contact_email(user_name, user_email, user_phone, reason, config['sender'], config['receiver'])
-    success, error = send_email(msg, config)
-    if success:
-        return "Your contact request has been sent successfully. The company will reach out to you soon."
+    """Send the user's contact request using the configured method (email, whatsapp, etc)."""
+    mode = load_send_user_contact_mode().lower()
+    if mode == "email":
+        config = get_gmail_config()
+        if not config:
+            return "Email configuration is missing. Please check environment variables."
+        msg = build_contact_email(user_name, user_email, user_phone, reason, config['sender'], config['receiver'])
+        success, error = send_email(msg, config)
+        if success:
+            return "Your contact request has been sent successfully. The company will reach out to you soon."
+        else:
+            return f"Failed to send contact request: {error}"
+    elif mode == "whatsapp":
+        return "WhatsApp contact request is not yet implemented. Please use email for now."
     else:
-        return f"Failed to send contact request: {error}"
+        return f"Contact method '{mode}' is not supported."
 
 TOOLS = [get_contact_info, rag_page_info, send_contact_request]
