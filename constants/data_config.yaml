@@ -1,6 +1,7 @@
 company_name: "Sagitta"
 company_description: "a company specializing in AI consulting, automation, and intelligent agents."
 agent_name: "AI Assistant"
+send_user_contact: "email"
 
 input_guardrail:
   name: "detect_sensitive_info"
