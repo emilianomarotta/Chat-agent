@@ -1,10 +1,11 @@
-from langgraph.graph import StateGraph, START, END, MessagesState
+from langgraph.graph import StateGraph, START, END
+from agents.state import CustomState
 from langgraph.prebuilt import tools_condition, ToolNode
 from agents.tools import TOOLS
 from agents.nodes import assistant, input_guard_node, output_guard_node, input_guard_condition
 from helpers.langfuse_handler import langfuse_handler
 
-builder = StateGraph(MessagesState)
+builder = StateGraph(CustomState)
 
 builder.add_node("input_guard", input_guard_node)
 builder.add_node("assistant", assistant)
