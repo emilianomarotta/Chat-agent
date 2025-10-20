@@ -5,3 +5,7 @@
 - [ ] New feature 🚀
 - [ ] Refactor 🔧
 - [ ] Task
+
+## Trello ticket
+
+* [Ticket](https://trello.com/c/)
