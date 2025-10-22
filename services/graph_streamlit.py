@@ -1,22 +1,23 @@
-
 from agents.graph import graph, langfuse_handler
+import uuid
+import logging
 
-_session_states = {}
+logger = logging.getLogger(__name__)
 
-def run_graph_streamlit(messages, session_id):
+def run_graph_streamlit(messages, session_id=None):
     """
-    Run the LangGraph graph with a list of messages and session_id, maintaining state per session.
+    Run the LangGraph graph with a list of messages and session_id, using thread_id for session management.
+    If session_id is None, a new one is generated and returned.
     :param messages: List of messages in LangChain format.
-    :param session_id: Unique identifier for the session.
-    :return: Complete state with the graph response.
+    :param session_id: Unique identifier for the session (optional).
+    :return: Dict with 'messages' and 'session_id'.
     """
-    state = _session_states.get(session_id, {"messages": []})
-    state["messages"] = messages
-    config = {"callbacks": [langfuse_handler]}
-    result = graph.invoke(state, config=config)
-    _session_states[session_id] = result
-    return result
-
-def get_session_state(session_id):
-    """Return the current state of a session."""
-    return _session_states.get(session_id)
+    if not session_id:
+        session_id = str(uuid.uuid4())
+    state = {"messages": messages}
+    logger.info(f"[run_graph_streamlit] session_id_before={session_id}")
+    config = {"callbacks": [langfuse_handler], "configurable": {"thread_id": session_id}}
+    result = graph.invoke(state, config)
+    logger.info(f"graph state: {graph.get_state(config)}")
+    logger.info(f"[run_graph_streamlit] session_id_after={session_id}")
+    return {"messages": result["messages"], "session_id": session_id}

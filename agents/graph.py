@@ -1,6 +1,7 @@
 from langgraph.graph import StateGraph, START, END
 from agents.state import CustomState
 from langgraph.prebuilt import tools_condition, ToolNode
+from langgraph.checkpoint.memory import InMemorySaver
 from agents.tools import TOOLS
 from agents.nodes import assistant, input_guard_node, output_guard_node, input_guard_condition
 from helpers.langfuse_handler import langfuse_handler
@@ -32,4 +33,6 @@ builder.add_conditional_edges(
 )
 builder.add_edge("tools", "assistant")
 builder.add_edge("output_guard", END)
-graph = builder.compile()
+
+memory_saver = InMemorySaver()
+graph = builder.compile(checkpointer=memory_saver)
