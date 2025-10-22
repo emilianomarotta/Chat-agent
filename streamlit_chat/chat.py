@@ -2,7 +2,6 @@ import streamlit as st
 import requests
 from core.config import settings
 import time
-import uuid
 from helpers.guardrail_config_loader import guardrail_config
 
 company_name = guardrail_config.get_company_name()
@@ -21,8 +20,6 @@ def main():
 
     if "messages" not in st.session_state.keys():
         st.session_state.messages = [{"role": "assistant", "content": f"Welcome to {company_name}! How can I assist you today?"}]
-    if "session_id" not in st.session_state:
-        st.session_state.session_id = str(uuid.uuid4())
 
     for message in st.session_state.messages:
         with st.chat_message(message["role"]):
@@ -37,20 +34,20 @@ def main():
         with st.chat_message("assistant"):
             with st.spinner("Thinking..."):
                 payload_messages = [
-                    {"role": msg["role"], "content": msg["content"]} 
+                    {"role": msg["role"], "content": msg["content"]}
                     for msg in st.session_state.messages
                 ]
-                
                 try:
                     payload = {
-                        "session_id": st.session_state.session_id,
+                        "session_id": st.session_state.get("session_id"),
                         "messages": payload_messages
                     }
                     response = requests.post(API_URL, json=payload)
-                    response.raise_for_status() 
-
-                    llm_response = response.json().get("content", "[Error in API response]")
-                    
+                    response.raise_for_status()
+                    data = response.json()
+                    llm_response = data.get("content", "[Error in API response]")
+                    if "session_id" in data:
+                        st.session_state.session_id = data["session_id"]
                 except requests.exceptions.RequestException as e:
                     llm_response = f"Error connecting to API: {e}."
                     st.error(llm_response)

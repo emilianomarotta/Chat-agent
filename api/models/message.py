@@ -1,3 +1,4 @@
+
 from pydantic import BaseModel
 from typing import List, Optional, Dict, Any
 
@@ -10,7 +11,7 @@ class MessageOut(BaseModel):
     content: str
 
 class ChatPayload(BaseModel):
-    session_id: str
+    session_id: Optional[str] = None
     messages: List[MessageIn]
 
 class ChatResponse(BaseModel):
