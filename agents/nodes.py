@@ -4,6 +4,7 @@ from agents.models import llm
 from agents.guardrails_utils.input_guardrail import input_guard
 from agents.guardrails_utils.output_guardrail import output_guard
 from helpers.prompt_loader import PromptLoader
+from core.config import settings
 import logging
 
 logger = logging.getLogger(__name__)
@@ -74,7 +75,8 @@ def input_guard_condition(state):
 def summarization_middleware(state):
     """Middleware to summarize conversation if it exceeds a certain length."""
     messages = state["messages"]
-    max_length = 4 #TODO: import from env
+    max_length = settings.message_threshold
+    excluded_from_summarization = settings.message_before_summarization
 
     non_system_messages = [msg for msg in messages if not isinstance(msg, SystemMessage)]
     logger.info(f"Current conversation length (excluding system messages): {len(non_system_messages)}")
@@ -85,9 +87,9 @@ def summarization_middleware(state):
         system_message = [msg for msg in messages if isinstance(msg, SystemMessage)]
 
         # Keeps recents messages intact
-        recent_messages = non_system_messages[-2:] #TODO: import from env
+        recent_messages = non_system_messages[excluded_from_summarization:]
 
-        messages_to_summarize = non_system_messages[:-2]
+        messages_to_summarize = non_system_messages[:excluded_from_summarization]
         summary_content = "\n".join([f"{type(msg).__name__}: {msg.content}" for msg in messages_to_summarize])
 
         summary_prompt = f"Summarize the following conversation briefly:\n\n{summary_content}\n\n"
