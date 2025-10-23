@@ -31,6 +31,8 @@ class Settings(BaseSettings):
     whatsapp_token: str = Field(..., env="WHATSAPP_TOKEN")
     whatsapp_to: str = Field(..., env="WHATSAPP_TO")
 
+    message_threshold: int = Field(..., env="MESSAGE_THRESHOLD")
+
     class Config:
         env_file = ".env"
         env_file_encoding = "utf-8"

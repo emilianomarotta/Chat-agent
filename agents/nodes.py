@@ -4,12 +4,12 @@ from agents.models import llm
 from agents.guardrails_utils.input_guardrail import input_guard
 from agents.guardrails_utils.output_guardrail import output_guard
 from helpers.prompt_loader import PromptLoader
+from core.config import settings
 import logging
 
 logger = logging.getLogger(__name__)
 
 sys_msg = SystemMessage(content=PromptLoader.load_prompt())
-
 llm_with_tools = llm.bind_tools(TOOLS)
 
 def assistant(state):
@@ -69,5 +69,25 @@ def output_guard_node(state):
 
 
 def input_guard_condition(state):
-    """Decide whether to go to output_guard or assistant after input_guard."""
-    return "output_guard" if state.get("input_guard_fixed") else "assistant"
+    """Decide whether to go to output_guard or summarization after input_guard."""
+    return "output_guard" if state.get("input_guard_fixed") else "summarization"
+
+def summarization_middleware(state):
+    """Middleware to summarize conversation if it exceeds a certain length."""
+    messages = state["messages"]
+    max_length = settings.message_threshold
+    conversation_summary = state.get("conversation_summary", None)
+
+    non_system_messages = [msg for msg in messages if not isinstance(msg, SystemMessage)]
+    logger.info(f"Current conversation length (excluding system messages): {len(non_system_messages)}")
+    if len(non_system_messages) > max_length:
+        logger.info("Conversation length exceeded the threshold. Summarizing...")
+        summary_content = "\n".join([f"{type(msg).__name__}: {msg.content}" for msg in non_system_messages])
+
+        summary_prompt = f"Summarize the following conversation briefly:\n\n{summary_content}\n\n"
+
+        summary_response = llm.invoke([HumanMessage(content=summary_prompt)])
+
+        conversation_summary = summary_response.content
+
+    return {"messages": messages, "conversation_summary": conversation_summary}
