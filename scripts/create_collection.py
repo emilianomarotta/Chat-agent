@@ -6,7 +6,7 @@ client = QdrantClient(
     url=settings.qdrant_host
 )
 client.recreate_collection(
-    collection_name="chat-agent",
-    vectors_config=VectorParams(size=1024, distance="Cosine"),
+    collection_name=settings.qdrant_collection,
+    vectors_config=VectorParams(size=settings.qdrant_vector_size, distance=settings.qdrant_distance),
 )
-print("Collection 'chat-agent' created.")
+print(f"Collection '{settings.qdrant_collection}' created.")
