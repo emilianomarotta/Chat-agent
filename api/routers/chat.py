@@ -1,5 +1,5 @@
 from fastapi import APIRouter
-from services.graph_streamlit import run_graph_streamlit 
+from services.graph_service import run_graph 
 from api.models.message import ChatPayload, ChatResponse
 from api.helpers.convert_to_lc_messages_api import convert_to_lc_messages_api, convert_from_lc_messages_api
 import logging
@@ -16,7 +16,7 @@ async def chat_endpoint(payload: ChatPayload):
     try:
         logging.info("Received chat request with this message: %s", payload.messages)
         lc_messages = convert_to_lc_messages_api(payload.messages)
-        result_state = run_graph_streamlit(lc_messages, payload.session_id)
+        result_state = run_graph(lc_messages, payload.session_id)
         messages_out = convert_from_lc_messages_api(result_state.get("messages", []))
         llm_response = messages_out[-1].content if messages_out else "[No response]"
         return ChatResponse(
