@@ -8,8 +8,12 @@ class Settings(BaseSettings):
     google_api_key: str = Field(..., env="GOOGLE_API_KEY")
     qdrant_host: str = Field("localhost", env="QDRANT_HOST")
     qdrant_api_key: str = Field(..., env="QDRANT_API_KEY")
+    qdrant_collection: str = Field(..., env="QDRANT_COLLECTION")
+    qdrant_vector_size: int = Field(..., env="QDRANT_VECTOR_SIZE")
+    qdrant_distance: str = Field(..., env="QDRANT_DISTANCE")
     gemini_model: str = Field(..., env="GEMINI_MODEL")
     ollama_model: str = Field(..., env="OLLAMA_MODEL")
+    ollama_host: str = Field(..., env="OLLAMA_HOST")
     langsmith_api_key: str = Field(..., env="LANGSMITH_API_KEY")
     api_url: str = Field(..., env="API_URL")
     
