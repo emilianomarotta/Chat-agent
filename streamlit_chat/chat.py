@@ -2,6 +2,7 @@ import streamlit as st
 import requests
 from core.config import settings
 import time
+import base64
 from helpers.guardrail_config_loader import GuardrailConfig
 
 business_id = st.text_input("Business ID", value="")
@@ -32,10 +33,25 @@ def main():
         with st.chat_message(message["role"]):
             st.write(message["content"])
 
-    if prompt := st.chat_input():
-        st.session_state.messages.append({"role": "user", "content": prompt})
+    audio_input = st.audio_input("Record your message",label_visibility="collapsed", key="audio_input")
+
+    if audio_input is not None:
+        print("Audio input received")
+        print(audio_input)
+        audio_bytes = audio_input.read()
+        audio_message = {
+            "role": "user",
+            "content": {"type": "audio", "base64": base64.b64encode(audio_bytes).decode("utf-8"), "mime_type": audio_input.type}
+        }
         with st.chat_message("user"):
-            st.write(prompt)
+            st.audio(audio_input, format="audio/wav")
+            st.session_state.messages.append(audio_message)
+
+    if prompt := st.chat_input():
+      st.session_state.messages.append({"role": "user", "content": prompt})
+      with st.chat_message("user"):
+        st.write(prompt)
+        
 
     if st.session_state.messages[-1]["role"] != "assistant":
         with st.chat_message("assistant"):
