@@ -34,6 +34,10 @@ class Settings(BaseSettings):
     message_threshold: int = Field(..., env="MESSAGE_THRESHOLD")
     llm_subset : int = Field(5, env="LLM_SUBSET")
 
+    mongo_uri: str = Field(..., env="MONGO_URI")
+    mongo_db_name: str = Field(..., env="MONGO_DB_NAME")
+    mongo_collection_name: str = Field(..., env="MONGO_COLLECTION_NAME")
+
     class Config:
         env_file = ".env"
         env_file_encoding = "utf-8"

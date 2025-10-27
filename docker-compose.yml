@@ -9,6 +9,18 @@ services:
     volumes:
       - qdrant_data:/qdrant/storage
 
+  mongo:
+    image: mongo:6.0
+    container_name: mongo
+    restart: always
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: root
+      MONGO_INITDB_ROOT_PASSWORD: example
+    volumes:
+      - mongo_data:/data/db
+
   ollama:
     image: ollama/ollama:latest
     container_name: ollama
@@ -53,3 +65,4 @@ services:
 volumes:
   qdrant_data:
   ollama_data:
+  mongo_data:
