@@ -33,9 +33,9 @@ def tool_node(state):
         tool_input = tool_call["args"].copy() if isinstance(tool_call["args"], dict) else tool_call["args"]
         tool_id = tool_call["id"]
 
-        if tool_name == settings.GET_CONTACT_INFO_TOOL_NAME:
+        if tool_name == settings.get_contact_info_tool_name:
             tool_input["business_id"] = business_id
-        elif tool_name == settings.SEND_CONTACT_REQUEST_TOOL_NAME:
+        elif tool_name == settings.send_contact_request_tool_name:
             tool_input["business_id"] = business_id
         
         tool_func = None

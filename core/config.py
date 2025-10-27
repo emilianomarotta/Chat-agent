@@ -4,8 +4,8 @@ from pydantic_settings import BaseSettings
 
 class Settings(BaseSettings):
     """Application settings using Pydantic Settings"""
-    GET_CONTACT_INFO_TOOL_NAME = "get_contact_info"
-    SEND_CONTACT_REQUEST_TOOL_NAME = "send_contact_request"
+    get_contact_info_tool_name: str = Field("get_contact_info", env="GET_CONTACT_INFO_TOOL_NAME")
+    send_contact_request_tool_name: str = Field("send_contact_request", env="SEND_CONTACT_REQUEST_TOOL_NAME")
 
     google_api_key: str = Field(..., env="GOOGLE_API_KEY")
     qdrant_host: str = Field("localhost", env="QDRANT_HOST")
