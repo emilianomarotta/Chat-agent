@@ -1,5 +1,4 @@
 from typing import Dict, Any
-from guardrails import Guard, OnFailAction
 from guardrails.validator_base import (
     FailResult,
     PassResult,
@@ -7,7 +6,7 @@ from guardrails.validator_base import (
     Validator,
     register_validator,
 )
-from helpers.guardrail_config_loader import guardrail_config
+from helpers.guardrail_config_loader import GuardrailConfig
 from rapidfuzz import fuzz
 
 
@@ -18,17 +17,18 @@ class SensitiveInfoDetector(Validator):
     Uses fuzzy matching to catch typos and variations.
     The configuration is loaded dynamically from guardrails_config.yaml.
     """
-    
     SIMILARITY_THRESHOLD = 85
-    
-    def __init__(self, *args, **kwargs):
+
+    def __init__(self, business_id: str, *args, **kwargs):
         super().__init__(*args, **kwargs)
+        self.business_id = business_id
         self._load_config()
-    
+
     def _load_config(self):
-        """Load configuration from YAML file."""
-        self.prohibited_keywords = guardrail_config.get_prohibited_keywords('input')
-        self.response_message = guardrail_config.get_response_message('input')
+        """Load configuration from MongoDB for the given business_id."""
+        config = GuardrailConfig(self.business_id)
+        self.prohibited_keywords = config.get_prohibited_keywords('input')
+        self.response_message = config.get_response_message('input')
     
     def _contains_fuzzy_match(self, text: str, keyword: str) -> tuple[bool, str]:
         """
@@ -67,10 +67,3 @@ class SensitiveInfoDetector(Validator):
                     fix_value=self.response_message
                 )
         return PassResult()
-
-
-input_guard = Guard(name="input_guard").use(
-    SensitiveInfoDetector(
-        on_fail=OnFailAction.FIX
-    )
-)
