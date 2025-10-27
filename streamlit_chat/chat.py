@@ -2,9 +2,15 @@ import streamlit as st
 import requests
 from core.config import settings
 import time
-from helpers.guardrail_config_loader import guardrail_config
+from helpers.guardrail_config_loader import GuardrailConfig
 
-company_name = guardrail_config.get_company_name()
+business_id = st.text_input("Business ID", value="")
+
+if business_id:
+    guardrail_config = GuardrailConfig(business_id)
+    company_name = guardrail_config.get_company_name()
+else:
+    company_name = "[Set Business ID]"
 
 API_URL = settings.api_url + "/chat/"
 
@@ -15,8 +21,10 @@ def stream_response(response):
         time.sleep(0.005) 
 
 def main():
+
     st.set_page_config(page_title=f"Chat with {company_name}", layout="wide")
     st.header(f"Chat with {company_name}")
+
 
     if "messages" not in st.session_state.keys():
         st.session_state.messages = [{"role": "assistant", "content": f"Welcome to {company_name}! How can I assist you today?"}]
@@ -39,6 +47,7 @@ def main():
                 ]
                 try:
                     payload = {
+                        "business_id": business_id,
                         "session_id": st.session_state.get("session_id"),
                         "messages": payload_messages
                     }
