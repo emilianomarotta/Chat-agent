@@ -1,14 +1,12 @@
-import yaml
-from pathlib import Path
+from services.business_information_service import get_business_by_id
 
-
-def load_send_user_contact_mode():
-    """Load the 'send_user_contact' mode from data_config.yaml."""
+def load_send_user_contact_mode(business_id: str):
+    """Load the 'send_user_contact' mode from MongoDB for a specific business."""
     try:
-        config_path = Path(__file__).resolve().parent.parent / "constants" / "data_config.yaml"
-        with open(config_path, 'r', encoding='utf-8') as f:
-            data_config = yaml.safe_load(f)
-        return data_config.get('send_user_contact', "")
+        business = get_business_by_id(business_id)
+        if business:
+            return business.get('send_user_contact', "")
+        return ""
     except Exception:
         return ""
         
