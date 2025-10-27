@@ -15,12 +15,10 @@ def run_graph(messages, session_id=None):
     if not session_id:
         session_id = str(uuid.uuid4())
     state = {"messages": messages}
-    logger.info(f"[graph_execution] session_id_before={session_id}")
     config = {"callbacks": [langfuse_handler], "configurable": {"thread_id": session_id}}
     result = graph.invoke(state, config)
     
     full_state = graph.get_state(config)
-    logger.info(f"graph state: {full_state}\n")
     logger.info(f"conversation summary: {full_state.values.get('conversation_summary', 'NOT GENERATED')}\n")
     logger.info(f"[graph_execution] session_id_after={session_id}")
 
