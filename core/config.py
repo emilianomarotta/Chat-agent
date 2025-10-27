@@ -32,6 +32,7 @@ class Settings(BaseSettings):
     whatsapp_to: str = Field(..., env="WHATSAPP_TO")
 
     message_threshold: int = Field(..., env="MESSAGE_THRESHOLD")
+    llm_subset : int = Field(5, env="LLM_SUBSET")
 
     class Config:
         env_file = ".env"
