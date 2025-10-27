@@ -62,7 +62,8 @@ def assistant(state):
     messages = state["messages"]
     llm_messages = [msg for msg in messages if not isinstance(msg, SystemMessage)][-MESSAGE_SUBSET:]
     conversation_summary = state.get("conversation_summary", None)
-    base_prompt = PromptLoader.load_prompt(conversation_summary=conversation_summary)
+    business_id = state.get("business_id")
+    base_prompt = PromptLoader.load_prompt(business_id, conversation_summary=conversation_summary)
     llm_messages = [SystemMessage(base_prompt)] + llm_messages
     response = llm_with_tools.invoke(llm_messages)
     messages.append(response)
