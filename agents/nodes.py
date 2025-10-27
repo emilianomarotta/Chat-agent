@@ -10,11 +10,11 @@ import logging
 logger = logging.getLogger(__name__)
 
 llm_with_tools = llm.bind_tools(TOOLS)
-message_subset = 5
+MESSAGE_SUBSET = settings.llm_subset
 
 def assistant(state):
     messages = state["messages"]
-    llm_messages = [msg for msg in messages if not isinstance(msg, SystemMessage)][-message_subset:]
+    llm_messages = [msg for msg in messages if not isinstance(msg, SystemMessage)][-MESSAGE_SUBSET:]
     conversation_summary = state.get("conversation_summary", None)
     base_prompt = PromptLoader.load_prompt(conversation_summary=conversation_summary)
     llm_messages = [SystemMessage(base_prompt)] + llm_messages
