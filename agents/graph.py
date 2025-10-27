@@ -1,9 +1,8 @@
 from langgraph.graph import StateGraph, START, END
 from agents.state import CustomState
-from langgraph.prebuilt import tools_condition, ToolNode
+from langgraph.prebuilt import tools_condition
 from langgraph.checkpoint.memory import InMemorySaver
-from agents.tools import TOOLS
-from agents.nodes import assistant, input_guard_node, output_guard_node, input_guard_condition, summarization_middleware
+from agents.nodes import assistant, input_guard_node, output_guard_node, input_guard_condition, summarization_middleware, tool_node
 from helpers.langfuse_handler import langfuse_handler
 
 builder = StateGraph(CustomState)
@@ -12,7 +11,7 @@ builder.add_node("input_guard", input_guard_node)
 builder.add_node("summarization", summarization_middleware)
 builder.add_node("assistant", assistant)
 builder.add_node("output_guard", output_guard_node)
-builder.add_node("tools", ToolNode(TOOLS))
+builder.add_node("tools", tool_node)
 
 builder.add_edge(START, "input_guard")
 
