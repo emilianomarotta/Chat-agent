@@ -18,7 +18,6 @@ def run_graph(messages, session_id=None, business_id=None):
     """
     if not session_id:
         contact_info = ContactConfigLoader.get_contact_info(business_id)
-        prompt = PromptLoader.load_prompt(business_id)
         guardrail = GuardrailConfig(business_id)
         session_id = str(uuid.uuid4())
     state = {"messages": messages}
