@@ -13,12 +13,14 @@ logger = logging.getLogger(__name__)
 logging.basicConfig(level=logging.INFO)
 
 @tool
-def get_contact_info(tool=None, answer=None, **kwargs):
-    """Bring the contact information of the company (phone, email, address) from data_config.yaml. Modifica el campo 'tool' del estado."""
+def get_contact_info(business_id=None, tool=None, answer=None, **kwargs):
+    """Bring the contact information of the company (phone, email, address) from data_config.yaml. Modified 'tool' field from state."""
     tool = "get_contact_info"
-    contact = ContactConfigLoader.get_contact_info()
+    logger.info(f"[get_contact_info] business_id received: {business_id}")
+    contact = ContactConfigLoader.get_contact_info(business_id)
+    logger.info(f"[get_contact_info] contact_info query result: {contact}")
     if not contact:
-        answer = "Contact information is not available."
+        answer = f"Contact information is not available for business_id: {business_id}."
     else:
         parts = []
         if 'phone' in contact:
@@ -32,14 +34,13 @@ def get_contact_info(tool=None, answer=None, **kwargs):
 
 @tool
 def rag_page_info(query=None, tool=None, answer=None, **kwargs):
-    """Search and return relevant information from qdrant. Modifica el campo 'tool' del estado."""
+    """Search and return relevant information from qdrant. Modified the 'tool' field from state."""
     tool = "rag_page_info"
     if query is None:
         answer = "No query provided."
         return {"tool": tool, "answer": answer, **kwargs}
     qdrant_manager = QdrantManager(
         host=settings.qdrant_host,
-        api_key=settings.qdrant_api_key,
     )
     embedding_service = EmbeddingService()
     logger.info(f"Searching for relevant information for query: {query}")
@@ -61,10 +62,10 @@ def rag_page_info(query=None, tool=None, answer=None, **kwargs):
     return {"tool": tool, "answer": answer, **kwargs}
 
 @tool
-def send_contact_request(user_name=None, user_email=None, user_phone=None, reason=None, tool=None, answer=None, **kwargs):
-    """Send the user's contact request using the configured method (email, whatsapp, etc). Modifica el campo 'tool' del estado."""
+def send_contact_request(user_name=None, user_email=None, user_phone=None, reason=None, tool=None, answer=None, business_id=None, **kwargs):
+    """Send the user's contact request using the configured method (email, whatsapp, etc). Modified the 'tool' field from state."""
     tool = "send_contact_request"
-    mode = load_send_user_contact_mode().lower()
+    mode = load_send_user_contact_mode(business_id).lower()
     if mode == "email":
         config = get_gmail_config()
         if not config:
