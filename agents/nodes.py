@@ -9,12 +9,15 @@ import logging
 
 logger = logging.getLogger(__name__)
 
-sys_msg = SystemMessage(content=PromptLoader.load_prompt())
 llm_with_tools = llm.bind_tools(TOOLS)
 
 def assistant(state):
     messages = state["messages"]
-    messages = [sys_msg] + messages
+    conversation_summary = state.get("conversation_summary", None)
+    system_msg = PromptLoader.load_prompt(conversation_summary=conversation_summary)
+    messages = [system_msg] + messages
+    logger.info("Invoking LLM with tools...")
+    logger.info(f"Messages: {messages}")
     response = llm_with_tools.invoke(messages)
     messages.append(response)
     return {"messages": messages}
