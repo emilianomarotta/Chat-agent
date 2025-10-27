@@ -11,6 +11,7 @@ class MessageOut(BaseModel):
     content: str
 
 class ChatPayload(BaseModel):
+    business_id: str
     session_id: Optional[str] = None
     messages: List[MessageIn]
 
