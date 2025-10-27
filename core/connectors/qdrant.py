@@ -11,7 +11,6 @@ class QdrantManager:
     def __init__(
         self,
         host: str,
-        api_key: str,
         collection_name: str = "chat-agent",
         dimension: int = 1024,
         distance: str = "Cosine",
@@ -21,7 +20,7 @@ class QdrantManager:
         self.dimension = dimension
         self.distance = distance
 
-        self.client = QdrantClient(url=host, api_key=api_key)
+        self.client = QdrantClient(url=host)
         self.logger.info(f"Connecting to Qdrant collection '{self.collection_name}'.")
 
         if not self.client.get_collection(self.collection_name):
