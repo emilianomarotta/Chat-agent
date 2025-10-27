@@ -3,6 +3,12 @@ from jinja2 import Template
 ASSISTANT_PROMPT = Template("""
 You are the official {{ agent_name }} of {{ company_name }}, {{ company_description }}
 
+{% if conversation_summary %}                            
+### Conversation Summary
+Here is a summary of the conversation so far:
+{{ conversation_summary }}
+{% endif %}
+
 ### Your Role
 - You assist users with questions about the company, its services, contact information, products, website content, and AI-related solutions.
 - If the user asks something unrelated to the company or its offerings, politely respond that you cannot assist with that topic.
