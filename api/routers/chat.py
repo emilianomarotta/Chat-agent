@@ -14,9 +14,10 @@ router = APIRouter(prefix="/chat", tags=["chat"])
 @router.post("/", response_model=ChatResponse)
 async def chat_endpoint(payload: ChatPayload):
     try:
-        logging.info("Received chat request with this message: %s", payload.messages)
+        business_id = payload.business_id
+        logging.info(f"Received chat request for business_id: {business_id}")
         lc_messages = convert_to_lc_messages_api(payload.messages)
-        result_state = run_graph(lc_messages, payload.session_id)
+        result_state = run_graph(lc_messages, payload.session_id, business_id=business_id)
         messages_out = convert_from_lc_messages_api(result_state.get("messages", []))
         llm_response = messages_out[-1].content if messages_out else "[No response]"
         return ChatResponse(
