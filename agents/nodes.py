@@ -37,7 +37,9 @@ def tool_node(state):
             tool_input["business_id"] = business_id
         elif tool_name == settings.send_contact_request_tool_name:
             tool_input["business_id"] = business_id
-        
+        elif tool_name == settings.rag_page_info_tool_name:
+            tool_input["business_id"] = business_id
+
         tool_func = None
         for tool in TOOLS:
             if tool.name == tool_name:

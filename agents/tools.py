@@ -33,7 +33,7 @@ def get_contact_info(business_id=None, tool=None, answer=None, **kwargs):
     return {"tool": tool, "answer": answer, **kwargs}
 
 @tool
-def rag_page_info(query=None, tool=None, answer=None, **kwargs):
+def rag_page_info(business_id=None, query=None, tool=None, answer=None, **kwargs):
     """Search and return relevant information from qdrant. Modified the 'tool' field from state."""
     tool = "rag_page_info"
     if query is None:
@@ -49,12 +49,13 @@ def rag_page_info(query=None, tool=None, answer=None, **kwargs):
         query_vector=query_embedding,
         top_k=3
     )
-    if not results:
-        answer = "No relevant information found."
+    filtered_results = [res for res in results if res.metadata.get('business_id') == business_id]
+    if not filtered_results:
+        answer = "No relevant information found for this business_id."
         return {"tool": tool, "answer": answer, **kwargs}
-    logger.info(f"Found {len(results)} relevant documents.\n")
-    response = f"Found {len(results)} relevant documents:\n"
-    for res in results:
+    logger.info(f"Found {len(filtered_results)} relevant documents for business_id {business_id}.\n")
+    response = f"Found {len(filtered_results)} relevant documents for this business_id:\n"
+    for res in filtered_results:
         response += f"- {res.metadata.get('text', 'No text available')}\n"
         logger.info(f"Found chunk: {res.metadata.get('text', 'No text available')}\n")
     logger.info(f"Response: {response}")
