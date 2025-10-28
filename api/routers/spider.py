@@ -10,11 +10,11 @@ router = APIRouter()
 
 @router.post("/scrape")
 async def scrape(request: ScrapeRequest):
-    logger.info(f"Received scrape request for URL: {request.url} and company name: {request.commpany_name}")
+    logger.info(f"Received scrape request for URL: {request.url}, company name: {request.commpany_name}, business_id: {request.business_id}")
 
     try:
         spider_service = SpiderService()
-        result = spider_service.scrape_and_load(request.url, request.commpany_name)
+        result = spider_service.scrape_and_load(request.url, request.commpany_name, request.business_id)
         if not result["success"]:
             raise HTTPException(status_code=400, detail=result["message"])
         return result

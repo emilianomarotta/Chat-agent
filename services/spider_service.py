@@ -16,7 +16,6 @@ class SpiderService:
     def __init__(self):
         self.qdrant_manager = QdrantManager(
             host=settings.qdrant_host,
-            api_key=settings.qdrant_api_key,
         )
         self.embedding_service = EmbeddingService()
         self.text_splitter = RecursiveCharacterTextSplitter(
@@ -25,11 +24,10 @@ class SpiderService:
             separators=["\n\n", "\n", " ", ""]
         )
     
-    def scrape_and_load(self, url: str,  company_name: str) -> dict:
+    def scrape_and_load(self, url: str, company_name: str, business_id: str) -> dict:
         """Scrape website and load content into Qdrant."""
-        logger.info(f"Starting scrape for {url}")
+        logger.info(f"Starting scrape for {url} with business_id: {business_id}")
         
-        # Scrape with trafilatura
         downloaded = trafilatura.fetch_url(url)
         if not downloaded:
             logger.error("Failed to download the webpage")
@@ -50,6 +48,7 @@ class SpiderService:
             metadata = {
                 "source": url,
                 "company_name": company_name,
+                "business_id": business_id,
                 "chunk_index": i,
                 "text": chunk
             }
