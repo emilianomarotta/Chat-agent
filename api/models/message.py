@@ -2,9 +2,14 @@
 from pydantic import BaseModel
 from typing import List, Optional, Dict, Any
 
+class AudioInput(BaseModel):
+    type: str
+    base64: str
+    mime_type: str
+
 class MessageIn(BaseModel):
     role: str
-    content: str
+    content: str | AudioInput
 
 class MessageOut(BaseModel):
     role: str

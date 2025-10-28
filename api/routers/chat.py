@@ -1,9 +1,10 @@
 from fastapi import APIRouter
 from services.graph_service import run_graph 
-from api.models.message import ChatPayload, ChatResponse
+from api.models.message import AudioInput, ChatPayload, ChatResponse, MessageIn
 from api.helpers.convert_to_lc_messages_api import convert_to_lc_messages_api, convert_from_lc_messages_api
 import logging
 from fastapi import HTTPException
+from services.audio_service import transcribe_audio
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
@@ -17,11 +18,18 @@ async def chat_endpoint(payload: ChatPayload):
         business_id = payload.business_id
         logging.info(f"Received chat request for business_id: {business_id}")
         
-        lc_messages = convert_to_lc_messages_api(payload.messages)
+
+        processed_messages = []
+        for msg in payload.messages:
+            if isinstance(msg.content, AudioInput):
+                transcribed_text = await transcribe_audio(msg.content)
+                processed_messages.append(MessageIn(role=msg.role, content=transcribed_text))
+            else:
+                processed_messages.append(msg)
+
+        lc_messages = convert_to_lc_messages_api(processed_messages)
         
-        new_message = [lc_messages[-1]] if lc_messages else []
-        
-        result_state = run_graph(new_message, payload.session_id, business_id=business_id)
+        result_state = run_graph(lc_messages, payload.session_id, business_id=business_id)
         messages_out = convert_from_lc_messages_api(result_state.get("messages", []))
         llm_response = messages_out[-1].content if messages_out else "[No response]"
         return ChatResponse(
