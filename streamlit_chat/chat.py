@@ -44,7 +44,6 @@ def main():
             "content": {"type": "audio", "base64": base64.b64encode(audio_bytes).decode("utf-8"), "mime_type": audio_input.type}
         }
         with st.chat_message("user"):
-            st.audio(audio_input, format="audio/wav")
             st.session_state.messages.append(audio_message)
 
     if prompt := st.chat_input():
