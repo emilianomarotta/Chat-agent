@@ -7,9 +7,6 @@ authors = [
 ]
 readme = "README.md"
 requires-python = ">=3.12,<3.14"
-dependencies = [
-    "faster-whisper (>=1.2.0,<2.0.0)"
-]
 
 [build-system]
 requires = ["poetry-core>=2.0.0,<3.0.0"]
@@ -30,6 +27,7 @@ pydantic-settings = "^2.0.0"
 qdrant-client = ">=1.15.1,<2.0.0"
 pre-commit = ">=4.3.0,<5.0.0"
 pymongo = ">=4.15.3,<5.0.0"
+faster-whisper = ">=1.2.0,<2.0.0"
 
 
 [tool.poetry.group.streamlit.dependencies]
