@@ -26,3 +26,4 @@ class ChatResponse(BaseModel):
     answer: Optional[str] = None
     messages: List[MessageOut]
     state: Optional[Dict[str, Any]] = None
+    transcribed_text: Optional[str] = None
