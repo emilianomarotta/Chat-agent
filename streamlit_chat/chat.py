@@ -36,8 +36,6 @@ def main():
     audio_input = st.audio_input("Record your message",label_visibility="collapsed", key="audio_input")
 
     if audio_input is not None:
-        print("Audio input received")
-        print(audio_input)
         audio_bytes = audio_input.read()
         audio_message = {
             "role": "user",
