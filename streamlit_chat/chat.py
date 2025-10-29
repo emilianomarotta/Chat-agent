@@ -25,9 +25,8 @@ def main():
     st.set_page_config(page_title=f"Chat with {company_name}", layout="wide")
     st.header(f"Chat with {company_name}")
 
-
     if "messages" not in st.session_state.keys():
-        st.session_state.messages = [{"role": "assistant", "content": f"Welcome to {company_name}! How can I assist you today?"}]
+        st.session_state.messages = [{"role": "assistant", "content": f"Welcome! How can I assist you today?"}]
 
     for message in st.session_state.messages:
         with st.chat_message(message["role"]):
@@ -55,8 +54,9 @@ def main():
                     response.raise_for_status()
                     data = response.json()
                     llm_response = data.get("content", "[Error in API response]")
-                    if "session_id" in data:
-                        st.session_state.session_id = data["session_id"]
+                    
+                    if "state" in data and "session_id" in data["state"]:
+                        st.session_state.session_id = data["state"]["session_id"]
                 except requests.exceptions.RequestException as e:
                     llm_response = f"Error connecting to API: {e}."
                     st.error(llm_response)

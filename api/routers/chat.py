@@ -16,8 +16,12 @@ async def chat_endpoint(payload: ChatPayload):
     try:
         business_id = payload.business_id
         logging.info(f"Received chat request for business_id: {business_id}")
+        
         lc_messages = convert_to_lc_messages_api(payload.messages)
-        result_state = run_graph(lc_messages, payload.session_id, business_id=business_id)
+        
+        new_message = [lc_messages[-1]] if lc_messages else []
+        
+        result_state = run_graph(new_message, payload.session_id, business_id=business_id)
         messages_out = convert_from_lc_messages_api(result_state.get("messages", []))
         llm_response = messages_out[-1].content if messages_out else "[No response]"
         return ChatResponse(
@@ -25,7 +29,10 @@ async def chat_endpoint(payload: ChatPayload):
             tool=result_state.get("tool"),
             answer=result_state.get("answer"),
             messages=messages_out,
-            state=result_state
+            state={
+                "session_id": result_state.get("session_id"),
+                "conversation_summary": result_state.get("conversation_summary")
+            }
         )
     except Exception as e:
         logging.error("Error processing chat request: %s", e)

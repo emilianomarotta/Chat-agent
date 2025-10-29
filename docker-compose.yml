@@ -1,6 +1,18 @@
 version: '3.8'
 
 services:
+  postgres:
+    image: postgres:15
+    container_name: postgres_container
+    restart: always
+    environment:
+      POSTGRES_DB: sagitta
+      POSTGRES_USER: sagitta
+      POSTGRES_PASSWORD: sagitta
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
   qdrant:
     image: qdrant/qdrant:latest
     container_name: qdrant
@@ -66,3 +78,4 @@ volumes:
   qdrant_data:
   ollama_data:
   mongo_data:
+  postgres_data:
