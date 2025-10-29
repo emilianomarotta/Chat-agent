@@ -46,6 +46,8 @@ guardrails-ai = "^0.6.7"
 pyyaml = "^6.0.0"
 rapidfuzz = "^3.14.1"
 langfuse = "^2.0.0"
+langgraph-checkpoint-postgres = "^3.0.0"
+psycopg-binary = "^3.2.3"
 
 [tool.poetry.group.api.dependencies]
 fastapi = "^0.118.3"

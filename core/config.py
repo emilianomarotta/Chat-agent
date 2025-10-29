@@ -41,6 +41,8 @@ class Settings(BaseSettings):
     mongo_db_name: str = Field(..., env="MONGO_DB_NAME")
     mongo_collection_name: str = Field(..., env="MONGO_COLLECTION_NAME")
 
+    postgres_url: str = Field(..., env="POSTGRES_URL")
+
     class Config:
         env_file = ".env"
         env_file_encoding = "utf-8"
