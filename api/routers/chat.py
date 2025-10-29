@@ -20,6 +20,7 @@ async def chat_endpoint(payload: ChatPayload):
         
 
         processed_messages = []
+        transcribed_text = None
         for msg in payload.messages:
             if isinstance(msg.content, AudioInput):
                 transcribed_text = await transcribe_audio(msg.content)
@@ -40,7 +41,8 @@ async def chat_endpoint(payload: ChatPayload):
             state={
                 "session_id": result_state.get("session_id"),
                 "conversation_summary": result_state.get("conversation_summary")
-            }
+            },
+            transcribed_text=transcribed_text
         )
     except Exception as e:
         logging.error("Error processing chat request: %s", e)

@@ -43,8 +43,8 @@ def main():
             "role": "user",
             "content": {"type": "audio", "base64": base64.b64encode(audio_bytes).decode("utf-8"), "mime_type": audio_input.type}
         }
-        with st.chat_message("user"):
-            st.session_state.messages.append(audio_message)
+        
+        st.session_state.messages.append(audio_message)
 
     if prompt := st.chat_input():
       st.session_state.messages.append({"role": "user", "content": prompt})
@@ -68,6 +68,13 @@ def main():
                     response = requests.post(API_URL, json=payload)
                     response.raise_for_status()
                     data = response.json()
+
+                    if data.get("transcribed_text"):
+                        for msg in reversed(st.session_state.messages):
+                            if isinstance(msg["content"], dict) and msg["content"].get("type") == "audio":
+                                msg["content"] = data["transcribed_text"]
+                                break
+
                     llm_response = data.get("content", "[Error in API response]")
                     
                     if "state" in data and "session_id" in data["state"]:
