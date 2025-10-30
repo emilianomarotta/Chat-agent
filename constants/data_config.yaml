@@ -39,7 +39,7 @@ output_guardrail:
     - "hack"
     - "illegal"
   
-  response_template: |
+  response_template: 
     I'm sorry, I can't provide information on that topic. 
     Would you like to know something about {{ company_name }} or its services?
   
@@ -50,3 +50,7 @@ contact_info:
   email: "contacto@sagitta.ai"
   phone: "+598 123 456 789"
   address: "Calle 1 123, Montevideo, Uruguay"
+
+whatsapp_config:
+  phone_number_id: "phone_number_id_here"
+  token: "token_here"

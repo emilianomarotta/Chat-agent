@@ -31,8 +31,8 @@ class Settings(BaseSettings):
     mail_port: int = Field(..., env="MAIL_PORT")
 
     whatsapp_api_url: str = Field(..., env="WHATSAPP_API_URL")
-    whatsapp_token: str = Field(..., env="WHATSAPP_TOKEN")
     whatsapp_to: str = Field(..., env="WHATSAPP_TO")
+    whatsapp_verify_token: str = Field(..., env="WHATSAPP_VERIFY_TOKEN")
 
     message_threshold: int = Field(..., env="MESSAGE_THRESHOLD")
     llm_subset : int = Field(5, env="LLM_SUBSET")
