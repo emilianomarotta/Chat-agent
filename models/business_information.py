@@ -10,3 +10,4 @@ class BusinessInformation(BaseModel):
     contact_info: Optional[dict] = Field(None, description="Company contact information")
     input_guardrail: Optional[dict] = Field(None, description="Input guardrail configuration")
     output_guardrail: Optional[dict] = Field(None, description="Output guardrail configuration")
+    whatsapp_config: Optional[dict] = Field(None, description="WhatsApp configuration (phone_number_id, token)")
