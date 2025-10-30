@@ -35,7 +35,7 @@ async def transcribe_audio(audio_input: AudioInput) -> str:
             logger.info(f"Transcription result: {transcribed_text}")
 
             if not transcribed_text:
-                raise ValueError("Transcription failed or returned empty text.")
+                transcribed_text = "This audio transcription failed"
             
             return transcribed_text
             
