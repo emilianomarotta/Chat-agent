@@ -10,6 +10,7 @@ logger = logging.getLogger(__name__)
 
 _whisper_model = None
 
+# TODO: @rchiarino - revise unmanaged semaphores usages in faster-whisper
 def get_whisper_model():
     global _whisper_model
     if _whisper_model is None:
