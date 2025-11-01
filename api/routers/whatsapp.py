@@ -56,7 +56,7 @@ async def receive_message(request: Request):
     Webhook endpoint to receive messages from WhatsApp.
     
     This endpoint receives notifications from WhatsApp Business API:
-    - Incoming messages from users
+    - Incoming messages from users (text and audio)
     - Message status updates (sent, delivered, read)
     - Other events
     """
@@ -66,7 +66,7 @@ async def receive_message(request: Request):
         
         webhook = WhatsAppWebhook(**body)
         
-        result = whatsapp_service.handle_webhook_message(body)
+        result = await whatsapp_service.handle_webhook_message(body)
         
         if result.get("success"):
             return JSONResponse(

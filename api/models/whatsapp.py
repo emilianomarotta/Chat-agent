@@ -18,12 +18,21 @@ class WhatsAppTextMessage(BaseModel):
     body: str
 
 
+class WhatsAppAudioMessage(BaseModel):
+    """WhatsApp audio message"""
+    mime_type: str
+    sha256: str
+    id: str
+    voice: Optional[bool] = None
+
+
 class WhatsAppMessage(BaseModel):
     """WhatsApp message structure"""
     from_: str = Field(..., alias="from")
     id: str
     timestamp: str
     text: Optional[WhatsAppTextMessage] = None
+    audio: Optional[WhatsAppAudioMessage] = None
     type: str
 
 
